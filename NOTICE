@@ -1,0 +1,51 @@
+fast-infer
+Copyright 2026 Harsha vardhan manoj Bikki
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may
+not use this work except in compliance with the License. A copy of the
+License is in the LICENSE file at the root of this repository, and is
+also available at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+------------------------------------------------------------------------
+Third-party attributions
+------------------------------------------------------------------------
+
+This product is designed to plug into and integrates with vLLM
+(https://github.com/vllm-project/vllm), which is licensed under the
+Apache License, Version 2.0.
+
+Specifically, the fast_infer_moe kernel:
+  * Imports and reuses vLLM's MoE routing primitive
+    (`vllm.model_executor.layers.fused_moe.moe_align_block_size`)
+    on the prefill path.
+  * Uses the same MoE protocol data structures as vLLM
+    (`sorted_token_ids`, `expert_ids`, `num_tokens_post_padded`).
+  * Installs an opt-in monkey patch on
+    `vllm.model_executor.layers.quantization.fp8.Fp8MoEMethod.apply`
+    when `FAST_INFER_ENABLE=1` is set in the worker environment.
+
+vLLM is not redistributed in this repository. It is consumed at runtime
+as a pip dependency. Its license and copyright remain with the upstream
+vLLM project.
+
+------------------------------------------------------------------------
+
+The benchmark scripts under `test/kernel/fast_infer_moe/` optionally
+import:
+
+  * DeepGEMM (https://github.com/deepseek-ai/DeepGEMM), MIT licensed
+  * FlashInfer (https://github.com/flashinfer-ai/flashinfer),
+    Apache 2.0 licensed
+
+These are loaded at import time only when present, used as comparison
+candidates for latency benchmarking, and are not redistributed in this
+repository.
+
+------------------------------------------------------------------------
+
+The Code of Conduct (`CODE_OF_CONDUCT.md`) is adapted from the
+Contributor Covenant, version 2.1
+(https://www.contributor-covenant.org/version/2/1/code_of_conduct.html),
+licensed under CC BY 4.0. Attribution is preserved within that file.

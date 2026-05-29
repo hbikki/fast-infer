@@ -1,0 +1,210 @@
+{
+  "shape": {
+    "E": 160,
+    "N": 640,
+    "K": 6144,
+    "topk": 8
+  },
+  "activation": "silu",
+  "per_act_token": true,
+  "block_shape": [
+    128,
+    128
+  ],
+  "buckets": {
+    "1": {
+      "BLOCK_M": 8,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 1,
+      "num_warps": 8,
+      "num_stages": 5,
+      "use_block_ptr": false,
+      "use_dynamic_tma": true,
+      "use_ws": false,
+      "split_k2": 2
+    },
+    "2": {
+      "BLOCK_M": 8,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 1,
+      "num_warps": 8,
+      "num_stages": 4,
+      "use_block_ptr": false,
+      "use_dynamic_tma": true,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "4": {
+      "BLOCK_M": 8,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 1,
+      "num_warps": 8,
+      "num_stages": 6,
+      "use_block_ptr": false,
+      "use_dynamic_tma": true,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "8": {
+      "BLOCK_M": 8,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 1,
+      "num_warps": 8,
+      "num_stages": 5,
+      "use_block_ptr": false,
+      "use_dynamic_tma": true,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "16": {
+      "BLOCK_M": 8,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 2,
+      "num_warps": 8,
+      "num_stages": 6,
+      "use_block_ptr": false,
+      "use_dynamic_tma": true,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "32": {
+      "BLOCK_M": 8,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 4,
+      "num_warps": 8,
+      "num_stages": 6,
+      "use_block_ptr": false,
+      "use_dynamic_tma": true,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "64": {
+      "BLOCK_M": 8,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 4,
+      "num_warps": 8,
+      "num_stages": 5,
+      "use_block_ptr": false,
+      "use_dynamic_tma": true,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "128": {
+      "BLOCK_M": 16,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 1,
+      "num_warps": 4,
+      "num_stages": 5,
+      "use_block_ptr": false,
+      "use_dynamic_tma": false,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "256": {
+      "BLOCK_M": 16,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 2,
+      "num_warps": 4,
+      "num_stages": 4,
+      "use_block_ptr": false,
+      "use_dynamic_tma": false,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "512": {
+      "BLOCK_M": 64,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 2,
+      "num_warps": 8,
+      "num_stages": 4,
+      "use_block_ptr": false,
+      "use_dynamic_tma": false,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "1024": {
+      "BLOCK_M": 64,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 4,
+      "num_warps": 8,
+      "num_stages": 4,
+      "use_block_ptr": false,
+      "use_dynamic_tma": false,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "2048": {
+      "BLOCK_M": 128,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 2,
+      "num_warps": 8,
+      "num_stages": 4,
+      "use_block_ptr": false,
+      "use_dynamic_tma": false,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "4096": {
+      "BLOCK_M": 128,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 1,
+      "num_warps": 8,
+      "num_stages": 3,
+      "use_block_ptr": false,
+      "use_dynamic_tma": false,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "6144": {
+      "BLOCK_M": 128,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 2,
+      "num_warps": 8,
+      "num_stages": 3,
+      "use_block_ptr": false,
+      "use_dynamic_tma": false,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "8192": {
+      "BLOCK_M": 64,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 8,
+      "num_warps": 8,
+      "num_stages": 5,
+      "use_block_ptr": true,
+      "use_dynamic_tma": false,
+      "use_ws": false,
+      "split_k2": 1
+    },
+    "10240": {
+      "BLOCK_M": 128,
+      "BLOCK_N": 128,
+      "BLOCK_K": 128,
+      "GROUP_M": 1,
+      "num_warps": 8,
+      "num_stages": 3,
+      "use_block_ptr": false,
+      "use_dynamic_tma": false,
+      "use_ws": false,
+      "split_k2": 1
+    }
+  },
+  "scheme": "block128x128",
+  "sitl_max_pairs": 96
+}

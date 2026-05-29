@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fast-infer"
+version = "0.1.0"
+description = "Custom FP8 fused MoE kernel for Hopper, with a vLLM plugin"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Harsha vardhan manoj Bikki" }]
+keywords = ["llm", "inference", "fp8", "moe", "vllm", "triton", "cuda", "hopper"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Runtime deps intentionally empty. fast-infer assumes the host stack
+# already provides torch + triton + vllm (>=0.19). Pinning them here
+# would conflict with whatever the user already has installed.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/hbikki/fast-infer"
+Repository = "https://github.com/hbikki/fast-infer"
+
+[project.entry-points."vllm.general_plugins"]
+# vLLM auto-imports every entry under this group in *all* its processes
+# (parent, engine-core, and every spawned worker). fast_infer.register()
+# is a no-op unless ``FAST_INFER_ENABLE=1`` is set in the worker's env;
+# when set it installs the Fp8MoEMethod.apply monkey-patch.
+fast_infer = "fast_infer:register"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fast_infer"]
+# Hatch ships all files inside `packages` by default, including the
+# per-shape kernel tuning JSON sidecars under
+# src/fast_infer/ops/fast_fp8_moe/tuned_configs/. No force-include
+# directive needed — the package data is picked up automatically.
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]  # let formatter handle long lines
