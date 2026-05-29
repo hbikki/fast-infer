@@ -300,10 +300,8 @@ fast-infer/
 │   ├── __init__.py                            exports fast_fp8_moe; arms vLLM hook on FAST_INFER_ENABLE
 │   ├── kernels/
 │   │   └── fast_infer_moe/                    pure kernel code, no shipped data
-│   │       ├── docs/fast_infer_moe.md         design + GPU-resource walkthrough
-│   │       └── src/
-│   │           ├── __init__.py
-│   │           └── fast_infer_moe.py          the Triton kernel + launch() + reset_caches()
+│   │       ├── __init__.py                    re-exports launch / route / reset_caches
+│   │       └── fast_infer_moe.py              the Triton kernel + launch() + reset_caches()
 │   └── ops/
 │       └── fast_fp8_moe/                      consumer-facing plumbing
 │           ├── __init__.py                    fast_fp8_moe(...) Python entry,

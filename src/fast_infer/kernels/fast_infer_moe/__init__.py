@@ -3,8 +3,8 @@
 
 Hopper-only (sm_90 / sm_90a). Persistent one-CTA-per-SM kernel with
 fused GEMM1(gate+up) → activation → FP8 requant → GEMM2 pipeline and
-no intermediate HBM writes. See ``docs/fast_infer_moe.md`` for the
-full design.
+no intermediate HBM writes. The kernel implementation is in
+``fast_infer_moe.py`` next to this file.
 
 This package is **pure kernel code**: no per-shape config tables, no
 JSON loaders, no fallback heuristics. Everything that decides what
@@ -27,7 +27,7 @@ shape derivation and config lookup automatically.
 """
 
 try:
-    from .src import (
+    from .fast_infer_moe import (
         fast_infer_moe_unified_kernel,
         launch,
         reset_caches,

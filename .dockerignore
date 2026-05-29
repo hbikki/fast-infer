@@ -1,0 +1,30 @@
+# Build / cache / IDE
+.git/
+.github/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.egg-info/
+build/
+dist/
+.cache/
+.fast_infer_cache/
+
+# Profiling captures (regenerated, don't ship in image)
+*.nsys-rep
+*.qdrep
+*.qdstrm
+*.sqlite
+*.ncu-rep
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+._*
+*.swp
+
+# Local trash
+_trash/
